@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arun Kumar — Student</title>
+  <meta name="description" content="Arun Kumar — Student. Content creator, web developer, and lifelong learner." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;445;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global Variables - Slightly adjusted for richer tones and effects */
+    :root {
+      --bg: #0A0D1B; /* Deeper background */
+      --card-bg-start: rgba(255, 255, 255, 0.03); /* Lighter card start */
+      --card-bg-end: rgba(255, 255, 255, 0.015); /* Darker card end */
+      --card-border: rgba(255, 255, 255, 0.08); /* More visible card border */
+      --muted: #A3B2C8; /* Slightly brighter muted text */
+      --accent: #6ADFFC; /* More vibrant accent color */
+      --glass: rgba(255, 255, 255, 0.05); /* Slightly more opaque glass effect */
+      --radius: 14px;
+      --gap: 24px; /* Increased gap for more breathing room */
+      --maxw: 980px;
+      --fw-strong: 700;
+      --shadow-color: rgba(0, 0, 0, 0.4);
+      --accent-shadow: rgba(106, 223, 252, 0.2); /* For subtle glow */
+    }
+
+    /* Base Styles */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #06122a 140%); /* Richer background gradient */
+      color: #E6EEF6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      justify-content: center;
+      padding: 32px 18px; /* Slightly more padding */
+      line-height: 1.6; /* Increased line-height for readability */
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); /* Subtle text shadow */
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      display: grid;
+      gap: var(--gap);
+    }
+
+    /* Card Styling - Enhanced with subtle glow and hover effect */
+    section.card, header.card {
+      background: linear-gradient(180deg, var(--card-bg-start), var(--card-bg-end));
+      padding: 20px; /* Slightly more padding */
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px var(--shadow-color), 0 0 15px var(--accent-shadow); /* More pronounced shadow with accent glow */
+      transition: all 0.3s ease-in-out; /* Smooth transition for hover */
+    }
+
+    section.card:hover, header.card:hover {
+      transform: translateY(-5px); /* Lift effect on hover */
+      box-shadow: 0 15px 40px var(--shadow-color), 0 0 25px var(--accent-shadow); /* Stronger shadow and glow on hover */
+    }
+
+    h2 {
+      margin: 0 0 15px 0; /* More space below headings */
+      font-size: 1.15rem; /* Slightly larger heading */
+      font-weight: 700;
+      color: var(--accent); /* Headings use accent color */
+      letter-spacing: 0.5px;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem; /* Slightly larger paragraph text */
+    }
+
+    /* Header */
+    header.card {
+      display: flex;
+      gap: 20px; /* Increased gap */
+      align-items: center;
+    }
+    .avatar {
+      width: 90px; /* Slightly larger avatar */
+      height: 90px;
+      border-radius: 16px; /* Slightly larger border-radius */
+      background: linear-gradient(135deg, var(--accent), #60A5FA 70%); /* Stronger avatar gradient */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--fw-strong);
+      font-size: 32px; /* Larger font for initials */
+      color: #012;
+      flex: 0 0 90px;
+      box-shadow: 0 8px 25px rgba(2,6,23,0.7), 0 0 10px var(--accent); /* More depth and glow */
+    }
+    .hdr-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px; /* Slightly more space */
+    }
+    h1.name {
+      margin: 0;
+      font-size: 1.75rem; /* Larger name */
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+    .role {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .tag {
+      margin-top: 8px; /* More space above tag */
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Layout */
+    main.grid {
+      display: grid;
+      gap: var(--gap);
+      grid-template-columns: 1fr;
+    }
+
+    /* Projects - Enhanced with individual project hover */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 16px; /* More space between projects */
+    }
+    .project {
+      padding: 15px;
+      background: var(--glass);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease-in-out;
+    }
+    .project:hover {
+      background: rgba(255, 255, 255, 0.08); /* Slightly brighter on hover */
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), 0 0 8px var(--accent-shadow);
+    }
+    .proj-meta { display: flex; flex-direction: column; }
+    .proj-title { font-weight: 700; font-size: 1rem; margin: 0; color: #E6EEF6; } /* Title more prominent */
+    .proj-desc { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .proj-link {
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .proj-link:hover {
+      color: #92e7ff; /* Lighter accent on hover */
+      text-decoration: underline;
+    }
+
+    /* Skills chips - Enhanced hover */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px; /* Slightly more gap */
+    }
+    .chip {
+      padding: 10px 16px; /* More padding */
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.2s ease;
+    }
+    .chip:hover {
+      background: var(--accent);
+      color: #012;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 3px 8px var(--accent-shadow);
+    }
+
+    /* Contact - Enhanced links */
+    .contact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease, text-decoration 0.2s ease;
+    }
+    .contact a:hover {
+      color: #92e7ff;
+      text-decoration: underline;
+    }
+    .meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 2px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px 0; /* More padding */
+      opacity: 0.8; /* Slightly less opaque */
+      margin-top: var(--gap);
+    }
+
+    /* Responsive Adjustments */
+    @media(min-width:900px){
+      main.grid{
+        grid-template-columns: 1fr 360px; /* Wider sidebar */
+        align-items:start;
+      }
+    }
+
+    @media(max-width:360px){
+      .avatar{width:70px;height:70px;font-size:26px;flex:0 0 70px;}
+      header.card{padding:16px;gap:16px;}
+      h1.name{font-size:1.5rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header class="card" aria-label="Header">
+      <div class="avatar" aria-hidden="true">AK</div>
+      <div class="hdr-info">
+        <h1 class="name">Arun Kumar</h1>
+        <div class="role">Student</div>
+        <div class="tag">Content creator • learning web development • curious about new skills</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div style="display:flex;flex-direction:column;gap:var(--gap)">
+        <section class="card" id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">About me</h2>
+          <p>I'm a content creator and a budding developer working on web projects. I enjoy editing, making content, and building simple, clean websites while continuously learning new skills.</p>
+        </section>
+
+        <section class="card" id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <div class="projects">
+            <article class="project" aria-labelledby="proj1-title">
+              <div class="proj-meta">
+                <div id="proj1-title" class="proj-title">Portfolio / Website</div>
+                <div class="proj-desc">Building a responsive single-file portfolio site — live demo & source on GitHub.</div>
+              </div>
+              <div>
+                <a class="proj-link" href="https://github.com/curiousarunn" target="_blank" rel="noopener noreferrer">Repo →</a>
+              </div>
+            </article>
+
+            <article class="project" aria-labelledby="proj2-title">
+              <div class="proj-meta">
+                <div id="proj2-title" class="proj-title">Project Two Title</div>
+                <div class="proj-desc">A brief description of my second project, highlighting its key features and technologies.</div>
+              </div>
+              <div>
+                <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+              </div>
+            </article>
+
+            <article class="project" aria-labelledby="proj3-title">
+              <div class="proj-meta">
+                <div id="proj3-title" class="proj-title">Cool Landing Page</div>
+                <div class="proj-desc">A modern, responsive landing page demonstrating UI/UX principles and interactive elements.</div>
+              </div>
+              <div>
+                <a class="proj-link" href="#" target="_blank" rel="noopener noreferrer">View Site →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:var(--gap)" aria-label="Sidebar">
+        <section class="card" id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <div class="skills" role="list">
+            <div class="chip" role="listitem">Editing</div>
+            <div class="chip" role="listitem">Content creation</div>
+            <div class="chip" role="listitem">Web development</div>
+            <div class="chip" role="listitem">HTML</div>
+            <div class="chip" role="listitem">CSS</div>
+            <div class="chip" role="listitem">JavaScript</div>
+            <div class="chip" role="listitem">UI/UX Design</div>
+            <div class="chip" role="listitem">Video Editing</div>
+          </div>
+        </section>
+
+        <section class="card" id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <div class="contact">
+            <div>
+              <div class="meta">Email</div>
+              <a href="mailto:therunkumar21@gmail.com">therunkumar21@gmail.com</a>
+            </div>
+            <div>
+              <div class="meta">GitHub</div>
+              <a href="https://github.com/curiousarunn" target="_blank" rel="noopener noreferrer">github.com/curiousarunn</a>
+            </div>
+            <div>
+              <div class="meta">LinkedIn</div>
+              <a href="https://www.linkedin.com/in/arun-kumar-94182232b" target="_blank" rel="noopener noreferrer">linkedin.com/in/arun-kumar-94182232b</a>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Arun Kumar — built with simplicity.
+    </footer>
+  </div>
+
+  <script>
+    // small convenience: current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
